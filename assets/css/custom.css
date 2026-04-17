@@ -1,0 +1,527 @@
+/* ============================================================
+   Warm Editorial Override — layered on top of Forty template
+   Covers: palette, typography, AND layout
+   ============================================================ */
+
+/* --- Google Fonts --- */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+/* --- Palette --- */
+:root {
+  --cream:       #FAF7F2;
+  --warm-white:  #FFFFFF;
+  --charcoal:    #2C2C2C;
+  --muted:       #6B6560;
+  --terracotta:  #C0623A;
+  --terracotta-d:#A34F2D;
+  --sand:        #EDE8E0;
+  --blush:       #F3ECE4;
+}
+
+/* ===================
+   BASE
+   =================== */
+
+body {
+  background-color: var(--cream) !important;
+  color: var(--charcoal) !important;
+  font-family: 'Inter', 'Source Sans Pro', Helvetica, sans-serif !important;
+  font-weight: 400;
+  line-height: 1.75 !important;
+  letter-spacing: 0.01em;
+}
+
+h1, h2, h3, h4, h5, h6,
+.major h1, .major h2, .major h3 {
+  font-family: 'Playfair Display', Georgia, 'Times New Roman', serif !important;
+  color: var(--charcoal) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+  line-height: 1.25 !important;
+}
+
+p {
+  color: var(--charcoal) !important;
+  font-size: 1.05em;
+  line-height: 1.8 !important;
+}
+
+a {
+  color: var(--terracotta) !important;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--terracotta-d) !important;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+::selection {
+  background-color: rgba(192,98,58,0.2);
+  color: var(--charcoal);
+}
+
+/* ===================
+   HEADER / NAV
+   =================== */
+
+#header {
+  background-color: var(--warm-white) !important;
+  border-bottom: 1px solid var(--sand);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+
+#header .logo strong,
+#header .logo span {
+  color: var(--charcoal) !important;
+}
+
+#header nav a {
+  color: var(--charcoal) !important;
+}
+
+#header.alt {
+  background-color: transparent !important;
+  border-bottom: none;
+  box-shadow: none;
+}
+
+#header.reveal,
+#header.alt.reveal {
+  background-color: var(--warm-white) !important;
+  box-shadow: 0 1px 6px rgba(0,0,0,0.06) !important;
+}
+
+#header.reveal .logo strong,
+#header.reveal .logo span,
+#header.reveal nav a {
+  color: var(--charcoal) !important;
+}
+
+#menu {
+  background-color: var(--charcoal) !important;
+}
+
+/* ===================
+   BANNER — Editorial Hero
+   =================== */
+
+#banner {
+  background-color: var(--charcoal) !important;
+  height: 80vh !important;
+  min-height: 28em !important;
+  max-height: none !important;
+}
+
+#banner > .inner {
+  text-align: center !important;
+}
+
+#banner h1 {
+  color: #ffffff !important;
+  font-size: 3.75em !important;
+  max-width: 16ch !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  line-height: 1.15 !important;
+}
+
+#banner .content p {
+  color: rgba(255,255,255,0.88) !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 1.2em !important;
+  max-width: 540px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  line-height: 1.7 !important;
+}
+
+#banner:after {
+  background: linear-gradient(180deg, rgba(44,44,44,0.5) 0%, rgba(44,44,44,0.8) 100%) !important;
+}
+
+/* Decorative line under banner heading */
+#banner header.major h1::after {
+  content: '' !important;
+  display: block !important;
+  width: 3em !important;
+  height: 3px !important;
+  background-color: var(--terracotta) !important;
+  margin: 0.7em auto 0 !important;
+  border-radius: 2px !important;
+}
+
+/* ===================
+   MAIN
+   =================== */
+
+#main {
+  background-color: var(--cream) !important;
+}
+
+/* Remove default border-top on all main children */
+#main > * {
+  border-top: none !important;
+}
+
+/* ===================
+   ABOUT SECTION (#one) — Article Column
+   =================== */
+
+#one {
+  background-color: var(--warm-white) !important;
+  border-bottom: none !important;
+}
+
+#one .inner {
+  max-width: 720px !important;
+  margin: 0 auto !important;
+  padding: 6em 2em !important;
+}
+
+#one h2 {
+  font-size: 2.4em !important;
+  margin-bottom: 1em !important;
+}
+
+/* Lead paragraph — pull-quote style */
+#one .inner p:first-of-type {
+  font-size: 1.25em !important;
+  line-height: 1.7 !important;
+  color: var(--charcoal) !important;
+  border-left: 3px solid var(--terracotta) !important;
+  padding-left: 1.5em !important;
+  margin-bottom: 1.5em !important;
+}
+
+#one .inner p {
+  color: var(--muted) !important;
+  font-size: 1.1em;
+}
+
+/* Heading decorative underline */
+header.major h2::after {
+  background-color: var(--terracotta) !important;
+}
+
+/* ===================
+   SPOTLIGHTS — 50/50 Editorial Layout
+   =================== */
+
+.spotlights > section {
+  background-color: var(--warm-white) !important;
+  border-bottom: none !important;
+  border-top: none !important;
+  min-height: 420px !important;
+  transition: box-shadow 0.3s ease !important;
+}
+
+.spotlights > section:hover {
+  box-shadow: 0 4px 24px rgba(0,0,0,0.06) !important;
+}
+
+/* Alternating backgrounds */
+.spotlights > section:nth-child(even) {
+  background-color: var(--blush) !important;
+}
+
+/* --- 50/50 proportions --- */
+.spotlights > section > .image {
+  width: 50% !important;
+  overflow: hidden !important;
+}
+
+.spotlights > section > .content {
+  width: 50% !important;
+  padding: 4em 4.5em !important;
+  background-color: transparent !important;
+}
+
+.spotlights > section > .content > .inner {
+  max-width: 36em !important;
+}
+
+/* Content text */
+.spotlights > section .content .inner h3 {
+  font-size: 1.6em !important;
+  margin-bottom: 0.7em !important;
+}
+
+.spotlights > section .content .inner p {
+  color: var(--muted) !important;
+  line-height: 1.8 !important;
+  margin-bottom: 1.2em !important;
+}
+
+/* Image hover */
+.spotlights > section > a.image img,
+.spotlights > section > .image img {
+  filter: saturate(0.85) contrast(1.02);
+  transition: filter 0.4s ease, transform 0.4s ease !important;
+}
+
+.spotlights > section:hover > a.image img,
+.spotlights > section:hover > .image img {
+  filter: saturate(1) contrast(1.05);
+  transform: scale(1.03);
+}
+
+/* --- Responsive: Spotlights --- */
+
+@media screen and (max-width: 1680px) {
+  .spotlights > section > .image {
+    width: 50% !important;
+  }
+  .spotlights > section > .content {
+    width: 50% !important;
+    padding: 3.5em 3.5em !important;
+  }
+}
+
+@media screen and (max-width: 1280px) {
+  .spotlights > section > .image {
+    width: 50% !important;
+  }
+  .spotlights > section > .content {
+    width: 50% !important;
+    padding: 3em 3em !important;
+  }
+}
+
+@media screen and (max-width: 980px) {
+  /* Stacked layout — preserve existing behaviour */
+  .spotlights > section {
+    min-height: auto !important;
+  }
+  .spotlights > section > .content {
+    padding: 3em 2.5em 2em !important;
+  }
+  .spotlights > section .content .inner h3 {
+    font-size: 1.4em !important;
+  }
+}
+
+@media screen and (max-width: 736px) {
+  #banner {
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 5em 1.5em 3em !important;
+  }
+  #banner h1 {
+    font-size: 2.2em !important;
+  }
+  #banner .content p {
+    font-size: 1em !important;
+  }
+  #one .inner {
+    padding: 3.5em 1.5em !important;
+  }
+  #one h2 {
+    font-size: 1.6em !important;
+  }
+  .spotlights > section > .content {
+    padding: 2.5em 1.5em 1.5em !important;
+  }
+  .spotlights > section .content .inner h3 {
+    font-size: 1.25em !important;
+  }
+}
+
+/* ===================
+   BUTTONS
+   =================== */
+
+input[type="submit"],
+input[type="reset"],
+input[type="button"],
+button,
+.button {
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+  font-size: 0.85em !important;
+  border: 2px solid var(--terracotta) !important;
+  color: var(--terracotta) !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border-radius: 3px !important;
+  padding: 0.8em 2em !important;
+  transition: all 0.25s ease !important;
+}
+
+input[type="submit"]:hover,
+input[type="reset"]:hover,
+input[type="button"]:hover,
+button:hover,
+.button:hover {
+  background-color: var(--terracotta) !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(192,98,58,0.25) !important;
+}
+
+input[type="submit"]:active,
+input[type="reset"]:active,
+input[type="button"]:active,
+button:active,
+.button:active {
+  background-color: var(--terracotta-d) !important;
+  color: #ffffff !important;
+}
+
+/* ===================
+   CONTACT — Centred Horizontal
+   =================== */
+
+#contact {
+  background-color: var(--charcoal) !important;
+  color: #ffffff !important;
+  padding: 5em 0 !important;
+}
+
+#contact > .inner {
+  display: flex !important;
+  justify-content: center !important;
+}
+
+#contact > .inner > .split {
+  display: flex !important;
+  justify-content: center !important;
+  gap: 4em !important;
+  flex-wrap: wrap !important;
+  width: 100% !important;
+  max-width: 800px !important;
+  margin: 0 auto !important;
+}
+
+/* Remove default border dividers between contact methods */
+#contact > .inner > .split > section {
+  text-align: center !important;
+  padding: 1.5em 2em !important;
+  border-top: none !important;
+}
+
+#contact > .inner > .split > section::before {
+  display: none !important;
+}
+
+#contact h3 {
+  color: #ffffff !important;
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 600 !important;
+  font-size: 0.85em !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.1em !important;
+}
+
+#contact a {
+  color: rgba(255,255,255,0.8) !important;
+}
+
+#contact a:hover {
+  color: #ffffff !important;
+}
+
+#contact span:not(.label) {
+  color: rgba(255,255,255,0.8) !important;
+}
+
+#contact .icon,
+#contact .icon::before {
+  color: var(--terracotta) !important;
+  font-size: 1.2em !important;
+}
+
+/* Contact icons centred above text */
+#contact .contact-method {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 0.5em !important;
+}
+
+@media screen and (max-width: 736px) {
+  #contact > .inner > .split {
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 2em !important;
+  }
+  #contact {
+    padding: 3.5em 1.5em !important;
+  }
+}
+
+/* ===================
+   FOOTER
+   =================== */
+
+#footer {
+  background-color: var(--charcoal) !important;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+#footer .icons a {
+  color: rgba(255,255,255,0.6) !important;
+  border-color: rgba(255,255,255,0.15) !important;
+}
+
+#footer .icons a:hover {
+  color: #ffffff !important;
+  border-color: var(--terracotta) !important;
+  background-color: var(--terracotta) !important;
+}
+
+#footer .copyright li {
+  color: rgba(255,255,255,0.4) !important;
+}
+
+#footer .copyright a {
+  color: rgba(255,255,255,0.6) !important;
+}
+
+/* Certificates */
+.certificate-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2em;
+  padding: 1em 0;
+}
+
+.certificate-info {
+  flex: 1;
+}
+
+.certificate-info h3 {
+  margin-bottom: 0.3em;
+}
+
+.certificate-info p {
+  margin-bottom: 0.8em;
+  opacity: 0.7;
+}
+
+.certificate-thumb {
+  flex: 0 0 280px;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+
+.certificate-thumb img {
+  display: block;
+  width: 100%;
+}
+
+@media screen and (max-width: 736px) {
+  .certificate-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .certificate-thumb {
+    flex: none;
+    width: 100%;
+    max-width: 320px;
+  }
+}
