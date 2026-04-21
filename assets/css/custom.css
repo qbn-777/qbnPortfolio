@@ -448,8 +448,17 @@ header.major h2::after {
   .spotlights > section {
     min-height: auto !important;
   }
+  .spotlights > section > .image,
+  .spotlights > section > a.image {
+    width: 100% !important;
+  }
   .spotlights > section > .content {
+    width: 100% !important;
     padding: 3em 2.5em 2em !important;
+  }
+  .spotlights > section > .content > .inner {
+    max-width: 100% !important;
+    width: 100% !important;
   }
   .spotlights > section .content .inner h3 {
     font-size: 1.4em !important;
@@ -771,17 +780,18 @@ img, video, iframe, svg {
     padding: 3.5em 0 !important;
   }
   #career .inner {
-    padding: 0 1.1em !important;
+    padding: 0 0.6em 0 0.5em !important;
   }
   .career-timeline li {
-    gap: 1em !important;
+    gap: 0.6em !important;
   }
-  .career-timeline::before { left: 48px !important; }
-  .career-timeline li::before { left: 43px !important; }
+  .career-timeline::before { left: 70px !important; }
+  .career-timeline li::before { left: 65px !important; }
   .career-period {
-    flex: 0 0 36px !important;
+    flex: 0 0 58px !important;
     font-size: 0.7em !important;
-    letter-spacing: 0.08em !important;
+    letter-spacing: 0.06em !important;
+    text-align: left !important;
   }
   .career-body {
     padding-left: 0.75em !important;
